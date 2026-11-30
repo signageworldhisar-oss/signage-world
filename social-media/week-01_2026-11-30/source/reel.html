@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#032250;--ink:#01122b;--orange:#FA5E02}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:Outfit,sans-serif;color:#fff}
+.L{position:absolute;inset:0;opacity:0}
+.ph{position:absolute;left:0;right:0;top:330px;height:880px;background-size:cover;background-position:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(40px) brightness(.45)}
+.big{font-weight:900;letter-spacing:-.03em;line-height:.92}
+.lbl{position:absolute;left:80px;top:1300px;font-weight:800;font-size:92px;letter-spacing:-.02em;line-height:1}
+.lbl small{display:block;font-size:30px;font-weight:600;letter-spacing:.2em;color:var(--orange);margin-bottom:18px}
+.bar{position:absolute;height:10px;background:var(--orange);left:80px}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,18,43,.5) 0%,rgba(1,18,43,0) 20%,rgba(1,18,43,0) 62%,rgba(1,18,43,.85) 75%)}
+</style></head><body>
+
+<!-- S1 0–2.4s : hook -->
+<div class="L" id="s1">
+  <div id="s1line" style="position:absolute;top:900px;left:0;height:6px;background:var(--orange)"></div>
+  <div style="position:absolute;left:80px;top:620px">
+    <div id="s1a" class="big" style="font-size:150px">Your shop</div>
+    <div id="s1b" class="big" style="font-size:150px;color:var(--orange)">closes at 8.</div>
+  </div>
+  <div id="s1c" style="position:absolute;left:80px;top:1010px;font-size:58px;font-weight:600;color:#cfd6e2">Your sign shouldn't.</div>
+</div>
+
+<!-- S2 2.4–5.2 : Suncity -->
+<div class="L" id="s2"><div class="ph" id="s2p" style="background-image:url(../../../public/images/suncity-cinemas.jpeg)"></div><div class="shade"></div>
+  <div class="lbl" id="s2l"><small>HALO BACK-LIT LED</small>Suncity<br>Cinemas</div></div>
+
+<!-- S3 5.2–8.0 : Om Estates -->
+<div class="L" id="s3"><div class="ph" id="s3p" style="background-image:url(../../../public/images/om-estates.jpeg)"></div><div class="shade"></div>
+  <div class="lbl" id="s3l"><small>3D LED LETTERS</small>Om Estates</div></div>
+
+<!-- S4 8.0–11.2 : quick cuts -->
+<div class="L" id="s4a"><div class="ph" style="background-image:url(../../../public/images/acp-board.jpeg)"></div><div class="shade"></div><div class="lbl"><small>01</small>ACP Cladding</div></div>
+<div class="L" id="s4b"><div class="ph" style="background-image:url(../../../public/images/name-plate-2.jpeg)"></div><div class="shade"></div><div class="lbl"><small>02</small>Acrylic Plates</div></div>
+<div class="L" id="s4c"><div class="ph" style="background-image:url(../../../public/images/glowing-board-3.jpeg)"></div><div class="shade"></div><div class="lbl"><small>03</small>Glow Boards</div></div>
+<div class="L" id="s4d"><div class="ph" style="background-image:url(../../../public/images/tirupati-dham.jpeg)"></div><div class="shade"></div><div class="lbl"><small>04</small>Entrance Gates</div></div>
+
+<!-- S5 11.2–13.2 : proof -->
+<div class="L" id="s5" style="background:var(--orange)">
+  <div style="position:absolute;left:80px;top:640px">
+    <div class="big" style="font-size:270px" id="s5n">0+</div>
+    <div style="font-size:70px;font-weight:800;line-height:1.05;color:var(--ink)">projects done<br>in 10+ years.</div>
+  </div>
+</div>
+
+<!-- S6 13.2–15 : logo + CTA -->
+<div class="L" id="s6" style="background:var(--navy)">
+  <img id="s6logo" src="../../assets/logo-white.svg" style="position:absolute;left:190px;top:560px;width:700px">
+  <div id="s6t" style="position:absolute;left:0;right:0;top:1080px;text-align:center">
+    <div style="font-size:52px;font-weight:600;color:#cfd6e2">Signage · Fabrication · Hisar</div>
+    <div style="display:inline-flex;align-items:center;gap:20px;margin-top:50px;background:var(--orange);padding:26px 48px;font-size:60px;font-weight:800"><span style="width:26px;height:26px;border-radius:50%;background:#25D366"></span>82955 67765</div>
+  </div>
+</div>
+
+<div class="bar" id="prog" style="top:auto;bottom:0;left:0;height:8px"></div>
+
+<script>
+document.querySelectorAll('.ph').forEach(ph=>{const b=document.createElement('div');b.className='bg';b.style.backgroundImage=ph.style.backgroundImage;ph.parentNode.insertBefore(b,ph);});
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const win=(t,a,b,f=.25)=>cl(Math.min((t-a)/f,(b-t)/f));   // fade in/out window
+function render(t){
+  // S1
+  $('s1').style.opacity=win(t,0,2.4,.15);
+  $('s1line').style.width=(ease(t/0.8)*1080)+'px';
+  [['s1a',0.15],['s1b',0.45],['s1c',1.0]].forEach(([id,d])=>{const e=ease((t-d)/0.45);$(id).style.opacity=e;$(id).style.transform=`translateY(${(1-e)*60}px)`});
+  // S2 & S3: lights switch on (brightness ramp) + slow zoom
+  [['s2',2.4,5.2],['s3',5.2,8.0]].forEach(([id,a,b])=>{
+    $(id).style.opacity=win(t,a,b,.2);
+    const k=cl((t-a)/(b-a));
+    const on=ease((t-a-0.25)/0.7);
+    $(id+'p').style.filter=`brightness(${0.25+0.8*on}) saturate(${0.5+0.7*on})`;
+    $(id+'p').style.transform=`scale(${1.18-0.12*k})`;
+    const e=ease((t-a-0.6)/0.5); $(id+'l').style.opacity=e; $(id+'l').style.transform=`translateX(${(1-e)*-80}px)`;
+  });
+  // S4 quick cuts 0.8s each
+  ['s4a','s4b','s4c','s4d'].forEach((id,i)=>{const a=8+i*0.8,b=a+0.8;const on=t>=a&&t<b;$(id).style.opacity=on?1:0;
+    const k=cl((t-a)/0.8); $(id).querySelector('.ph').style.transform=`scale(${1.12-0.08*k})`;
+    const l=$(id).querySelector('.lbl'); const e=ease((t-a)/0.3); l.style.opacity=e; l.style.transform=`translateY(${(1-e)*40}px)`;});
+  // S5 counter
+  $('s5').style.opacity=win(t,11.2,13.2,.15);
+  $('s5n').textContent=Math.round(1000*ease((t-11.3)/1.1))+'+';
+  // S6
+  $('s6').style.opacity=cl((t-13.2)/0.2);
+  const e6=ease((t-13.3)/0.6); $('s6logo').style.transform=`scale(${0.85+0.15*e6})`; $('s6logo').style.opacity=e6;
+  const e7=ease((t-13.8)/0.5); $('s6t').style.opacity=e7; $('s6t').style.transform=`translateY(${(1-e7)*50}px)`;
+  $('prog').style.width=(cl(t/15)*1080)+'px';
+}
+window.render=render; render(0);
+</script>
+</body></html>

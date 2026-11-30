@@ -1,0 +1,9 @@
+# Session log, 2026-11-30 (Claude)
+- Read signageworldhisar.com (home, about, contact, projects, ACP and LED pages). Downloaded the logo, the CSS colours and 16 project photos to `assets/site/`. Instagram was not read because it needs a login. Pinterest was not browsed. The design direction is bold and local, with real photos first.
+- Built: `plan/30-day-content-plan.md`; 12 PNGs in `week-01_2026-11-30/designs/` (5 posts, one of them an 8-slide carousel); the reel in `week-01_2026-11-30/reel/` (with music, silent, the WAV and a cover frame); captions in `captions/<platform>/week-01.md` for 7 platforms.
+- Source files to edit: `week-01_2026-11-30/source/posts.html` and `reel.html`. The render scripts were in the session scratchpad and are not saved. To re-render, use Playwright + Chromium to screenshot each `section.s`. For the reel, call `window.render(t)` for each frame at 30 fps, then run ffmpeg.
+- Nothing has been posted. Everything is a draft for the user and client to review.
+- Next: get answers to the open questions in `notes/decisions.md`, swap in the founder photo, then design week 2.
+- Later the same day (user): "projects done" changed from 54+ to 1000+ in the reel and in all captions. The reel was re-rendered. The client still has to confirm this number (see decisions.md).
+- Later the same day (user): the week 1 posts were rebuilt as a Claude Design canvas with 12 artboards: https://claude.ai/artifact/1qNCb522wy7REiWBRM69n7 (private until it is shared). The reel stays as an MP4.
+- Later the same day (user): cloned the website repo into `signage-world/` (branch devo, using the sharukhk08 SSH key via the Host alias github-sharukhk08). Google Analytics G-9E6RZQR9K2 is already in src/app/layout.tsx on devo and main (production only), and it is live on signageworldhisar.com. Nothing was changed or pushed.
